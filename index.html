@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>天才梦想家0-3岁宝宝奶粉适配测评系统</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+            background:#f5f0eb;color:#4a3f35;
+            display:flex;justify-content:center;align-items:flex-start;
+            min-height:100vh;padding:10px;
+        }
+        .container{
+            max-width:720px;width:100%;background:#fff;
+            border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,0.05);
+            padding:20px 15px 10px 15px;
+            display:flex;flex-direction:column;min-height:90vh;
+        }
+        .main-content{flex:1;}
+        h1{font-size:1.3em;text-align:center;color:#8b5e3c;margin-bottom:5px}
+        .subtitle{text-align:center;color:#a89080;margin-bottom:6px;font-size:0.9em}
+        .top-disclaimer{
+            background:#fff8e1;border-radius:10px;padding:8px 12px;margin-bottom:15px;
+            font-size:0.8em;color:#8d6e3b;text-align:center;
+        }
+        .step-indicator{display:flex;justify-content:center;margin-bottom:20px}
+        .step-dot{width:10px;height:10px;border-radius:50%;background:#ddd;margin:0 4px}
+        .step-dot.active{background:#c49a6c}
+        .step-dot.done{background:#8b5e3c}
+        .section-title{
+            font-size:1.1em;font-weight:700;color:#6b4f3c;
+            text-align:center;margin-bottom:16px;padding-bottom:10px;
+            border-bottom:2px solid #e8d9cc;
+        }
+        .question{margin-bottom:20px}
+        .q-title{font-weight:600;margin-bottom:8px;font-size:0.95em;line-height:1.4}
+        .q-options{display:flex;flex-direction:column;gap:6px}
+        .option{
+            background:#faf7f4;border:1px solid #e0d6cc;border-radius:10px;
+            padding:10px 12px;cursor:pointer;transition:all 0.2s;
+            font-size:0.88em;display:flex;align-items:flex-start;gap:8px;
+        }
+        .option:hover{background:#f0e8df;border-color:#c49a6c}
+        .option.selected{background:#f5e6d8;border-color:#b5835a;font-weight:500}
+        .option input[type="radio"],.option input[type="checkbox"]{
+            margin-top:2px;accent-color:#8b5e3c;transform:scale(1.0);
+        }
+        .option-num{
+            display:inline-flex;align-items:center;justify-content:center;
+            min-width:24px;height:24px;background:#e8d9cc;color:#6b4f3c;
+            border-radius:50%;font-size:0.8em;font-weight:700;
+            flex-shrink:0;margin-right:6px;
+        }
+        .btn-group{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+        .btn-group button{flex:1;}
+        button{
+            background:#c49a6c;border:none;color:#fff;
+            padding:16px 28px;border-radius:28px;font-size:1em;
+            font-weight:600;cursor:pointer;transition:background 0.2s;
+            white-space:nowrap;text-align:center;
+        }
+        button:hover{background:#b5835a}
+        button.secondary{background:transparent;color:#8b5e3c;border:1px solid #c49a6c}
+        .result{background:#faf7f4;border-radius:12px;padding:15px;line-height:1.7}
+        .result h2{color:#8b5e3c;margin-bottom:12px;font-size:1.2em;text-align:center}
+        .result h3{margin:12px 0 6px;color:#6b4f3c;font-size:1.0em}
+        .brand-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:0.8em}
+        .brand-table th{background:#e8d9cc;padding:6px;text-align:left}
+        .brand-table td{padding:6px;border-bottom:1px solid #e0d6cc}
+        .warning-box{background:#fff3e0;border-left:4px solid #ff9800;padding:10px;margin:12px 0;border-radius:8px;font-size:0.85em}
+        .restart-btn{display:block;margin:15px auto 0}
+        .welcome-box{
+            background:#faf7f4;border-radius:12px;padding:20px 15px;line-height:1.7;
+        }
+        .welcome-box h3{color:#8b5e3c;margin-bottom:10px;font-size:1.1em}
+        .detail-disclaimer{
+            background:#fff8e1;border-radius:10px;padding:12px;margin:12px 0;
+            font-size:0.82em;color:#8d6e3b;
+        }
+        .copyright{
+            text-align:center;color:#c4b5a5;font-size:0.7em;
+            padding:12px 0 5px 0;margin-top:15px;
+            border-top:1px solid #f0e8df;
+        }
+        .radar-section{
+            display:flex;flex-direction:column;align-items:center;
+            margin-bottom:15px;padding:12px;
+            background:#fff;border-radius:12px;
+        }
+        .radar-container{position:relative;width:240px;height:240px;margin:0 auto}
+        .radar-container canvas{width:100%;height:100%}
+        .score-explain{
+            font-size:0.85em;line-height:1.7;margin-top:10px;
+            background:#fef9f3;border-radius:10px;padding:10px 12px;
+            color:#5a4636;
+        }
+        .score-explain .dim-title{font-weight:700;color:#8b5e3c}
+
+        @media (max-width: 480px) {
+            .container{padding:15px 10px 8px 10px;border-radius:12px}
+            h1{font-size:1.1em}
+            .option{padding:8px 10px;font-size:0.82em}
+            .option-num{min-width:22px;height:22px;font-size:0.75em}
+            button{padding:14px 22px;font-size:0.95em}
+            .radar-container{width:200px;height:200px}
+            .result{padding:12px}
+            .brand-table{font-size:0.75em}
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🧬 天才梦想家<br>0-3岁宝宝奶粉适配测评系统</h1>
+    <p class="subtitle">1分钟小测试 · 找到适合的奶粉</p>
+    <div class="top-disclaimer" id="topDisclaimer">
+        ⚠️ 本测试仅供参考，不构成医疗建议。母乳是宝宝最好的食物。
+    </div>
+    <div class="step-indicator" id="stepIndicator"></div>
+    <div class="main-content" id="questionnaire"></div>
+    <div class="btn-group" id="navButtons"></div>
+    <div class="copyright">本系统知识产权归天才梦想家母婴连锁机构所有·侵权必究</div>
+</div>
+
+<script>
+    const questions = {
+        S0:{title:"您现在是什么阶段？",type:"single",options:[{text:"宝宝已经出生了，想给他选奶粉"},{text:"我是孕妈妈，想提前为宝宝备奶"}]},
+        S1:{title:"这是您的第几个宝宝？",type:"single",options:[{text:"第一个宝宝"},{text:"二胎或三胎"}]},
+        S2:{title:"这次要选奶粉的宝宝多大？",type:"single",options:[{text:"0～6个月"},{text:"6～12个月"},{text:"1～3岁"}]},
+        S1P:{title:"这是您的第几个宝宝？",type:"single",options:[{text:"第一胎"},{text:"二胎或三胎"}]},
+        F1:{title:"宝爸宝妈有没有下面这些情况？（多选）",type:"multi",options:[
+            {text:"经常打喷嚏、流清鼻涕、鼻子痒，或者眼睛痒、流泪",scores:{A:1}},
+            {text:"皮肤爱长小红疹、粗糙、痒，特别是胳膊弯、腿弯这些地方",scores:{A:0}},
+            {text:"皮肤用指尖轻轻一划，过几分钟就会鼓起一道红印子，发痒",scores:{A:0}},
+            {text:"喘气费劲，有“嘶嘶”声，或者一感冒就咳嗽停不下来",scores:{A:1}},
+            {text:"吃了某种东西（比如牛奶、鸡蛋、海鲜）会嘴肿、起疹子、拉肚子",scores:{A:2}},
+            {text:"吃药打针容易过敏",scores:{A:1}},
+            {text:"都没有",scores:{}}
+        ]},
+        F2:{title:"宝爸宝妈有没有需要长期吃药的免疫方面的问题？（多选）",type:"multi",options:[
+            {text:"甲状腺不太好（甲亢、甲减、甲状腺炎）",scores:{A:1,C:1}},
+            {text:"关节经常肿痛，或者有类风湿、红斑狼疮这类病",scores:{A:1,C:1}},
+            {text:"都没有",scores:{}}
+        ]},
+        F3:{title:"宝爸宝妈自己喝牛奶后，会不会肚子咕咕叫、拉肚子、胀气？",type:"single",options:[
+            {text:"爸爸或妈妈有一方会这样",scores:{B:1}},{text:"两个人都会",scores:{B:2}},{text:"都不会",scores:{}}
+        ]},
+        F4:{title:"宝爸宝妈的肠胃怎么样？（多选）",type:"multi",options:[
+            {text:"有老胃病、肠易激这类长期肠胃问题",scores:{B:2}},{text:"经常消化不良、肚子胀、不消化",scores:{B:1}},{text:"都挺好的",scores:{}}
+        ]},
+        F5:{title:"宝爸宝妈的眼睛怎么样？（多选）",type:"multi",options:[
+            {text:"有一方近视600度以上",scores:{D:2}},{text:"双方都近视600度以上",scores:{D:3}},{text:"有一方有弱视、散光等问题",scores:{D:1}},{text:"都挺好的",scores:{}}
+        ]},
+        F6:{title:"妈妈怀这个宝宝时，有没有下面这些情况？（多选）",type:"multi",options:[
+            {text:"怀孕期间过敏变严重了（比如鼻炎、湿疹比平时厉害）",scores:{A:2}},{text:"怀孕时血糖高，医生说是妊娠糖尿病",scores:{E:1,D:1}},{text:"怀孕时血压高，或者有子痫前期",scores:{E:2}},{text:"都没有",scores:{}}
+        ]},
+        F7:{title:"宝宝（预计）是怎么出生的？",type:"single",options:[
+            {text:"顺产 / 计划顺产",scores:{}},{text:"剖腹产 / 计划剖腹产",scores:{C:1,B:1}}
+        ]},
+        G1:{title:"哥哥/姐姐有没有被医生说过下面这些过敏的问题？（多选）",type:"multi",options:[
+            {text:"湿疹/特应性皮炎（皮肤反复长红疹、粗糙、痒）",scores:{A:1}},{text:"对某种食物过敏，一吃就有反应（起疹子、拉肚子等）",scores:{A:2}},{text:"哮喘或喘息性支气管炎（一感冒就喘，呼吸有“嘶嘶”声）",scores:{A:2}},{text:"都没有",scores:{}}
+        ]},
+        G2:{title:"哥哥/姐姐平常消化吸收怎么样？",type:"single",options:[
+            {text:"经常便秘或拉肚子，感觉吃进去的不咋长肉",scores:{B:2}},{text:"偶尔会消化不太好",scores:{B:1}},{text:"一直很好",scores:{}}
+        ]},
+        G3:{title:"哥哥/姐姐的眼睛怎么样？",type:"single",options:[
+            {text:"已经戴眼镜了（近视或散光）",scores:{D:2}},{text:"检查说远视储备快不够了，但还没戴眼镜",scores:{D:1}},{text:"视力正常",scores:{}}
+        ]},
+        G4:{title:"哥哥/姐姐容易生病吗？（多选）",type:"multi",options:[
+            {text:"一年感冒、发烧、咳嗽超过6次",scores:{C:2}},{text:"反复得中耳炎",scores:{C:2}},{text:"身体不错，不咋生病",scores:{}}
+        ]},
+        B2:{title:"宝宝出生时的情况？",type:"single",options:[
+            {text:"早产（不到37周就出来了）",scores:{E:3}},{text:"足月但体重偏轻（不到5斤）",scores:{E:2}},{text:"足月，体重正常",scores:{}}
+        ]},
+        B3:{title:"宝宝用过抗生素（消炎药）吗？（多选）",type:"multi",options:[
+            {text:"刚出生在医院用过",scores:{C:1,B:1}},{text:"最近3个月用过",scores:{C:1,B:1}},{text:"没怎么用过",scores:{}}
+        ]},
+        B4:{title:"宝宝最近半个月的便便，最像哪种？",type:"single",options:[
+            {text:"干硬的小球球，像羊粪蛋",scores:{B:3}},{text:"稀水样，或者像蛋花汤一样",scores:{B:3,A:1}},{text:"软糊糊的，但里面有好多白奶瓣、沫子，或者像鼻涕一样的东西",scores:{B:2}},{text:"黄黄的软糊便，挺正常的",scores:{}}
+        ]},
+        B5:{title:"便便里有没有黏液或血丝？",type:"single",options:[
+            {text:"有像鼻涕一样的黏液",scores:{A:1,B:1}},{text:"有血点或血丝",scores:{A:3}},{text:"都没有",scores:{}}
+        ]},
+        B6:{title:"宝宝拉臭臭费劲吗？",type:"single",options:[
+            {text:"特别费劲，哭着使劲，好几天才拉一次",scores:{B:3}},{text:"拉的便便稀，但拉的时候也哭闹",scores:{B:2}},{text:"正常，不费劲",scores:{}}
+        ]},
+        B7:{title:"宝宝肚子和放屁的情况？（多选）",type:"multi",options:[
+            {text:"肚子老是圆鼓鼓的，拍着像打鼓一样",scores:{B:2}},{text:"放屁特别多，有时候放屁会带出一点便便",scores:{B:1}},{text:"都挺正常的",scores:{}}
+        ]},
+        B8:{title:"宝宝皮肤怎么样？（多选）",type:"multi",options:[
+            {text:"脸蛋、胳膊弯、腿弯起湿疹，摸着粗糙，有时候还渗水",scores:{A:1}},{text:"全身皮肤偏干，爱起皮",scores:{A:0}},{text:"皮肤用指尖轻轻一划，过几分钟就鼓起一道红印子",scores:{A:0}},{text:"反复起荨麻疹（一片片的风疙瘩，痒）",scores:{A:1}},{text:"吃了某种东西（比如牛奶、鸡蛋、海鲜）会嘴肿、起疹子、拉肚子",scores:{A:3}},{text:"皮肤光滑，挺好的",scores:{}}
+        ]},
+        B9:{title:"宝宝平时有没有这些小动作？（多选）",type:"multi",options:[
+            {text:"经常揉眼睛、揉鼻子",scores:{A:1}},{text:"睡觉打呼噜、张着嘴巴呼吸",scores:{A:1}},{text:"没感冒也总咳嗽、打喷嚏",scores:{A:1}},{text:"都没有",scores:{}}
+        ]},
+        B10:{title:"宝宝睡觉和平时情绪怎么样？",type:"single",options:[
+            {text:"夜里老是哭，要抱着睡，放不下",scores:{B:1,C:1}},{text:"平时容易烦躁，爱哭闹，不好哄",scores:{B:1}},{text:"睡觉踏实，情绪也安稳",scores:{}}
+        ]},
+        B11:{title:"宝宝长肉长个子怎么样？（对照体检本）",type:"single",options:[
+            {text:"身高或体重偏低，长得慢",scores:{E:3}},{text:"体重超标，偏胖",scores:{E:1}},{text:"一直沿着生长曲线正常长",scores:{}}
+        ]},
+        B13:{title:"您最希望奶粉帮宝宝哪方面？（多选）",type:"multi",options:[
+            {text:"大脑发育、更聪明",scores:{D:2}},{text:"眼睛发育、对视力好",scores:{D:2}},{text:"长肉、长个子",scores:{E:2}},{text:"不容易过敏、少生病",scores:{A:1,C:1}},{text:"没啥特别要求，基础营养就行",scores:{}}
+        ]}
+    };
+
+    const steps = {
+        start:["S0"], babyInfo:["S1","S2"], pregnantInfo:["S1P"],
+        family:["F1","F2","F3","F4","F5","F6","F7"],
+        elder:["G1","G2","G3","G4"],
+        babySelf:["B2","B3","B4","B5","B6","B7","B8","B9","B10","B11","B13"]
+    };
+
+    const sectionTitles = {
+        family: '👨‍👩‍👧 宝爸宝妈的情况',
+        elder: '👦👧 哥哥/姐姐的情况',
+        babySelf: '👶 宝宝自己的情况'
+    };
+
+    let state = { mode:null, hasElder:false, currentStepIndex:0, stepsSequence:[], answers:{} };
+
+    function renderWelcome(){
+        document.getElementById('stepIndicator').innerHTML = '';
+        document.getElementById('topDisclaimer').style.display = 'none';
+        document.getElementById('questionnaire').innerHTML = `
+            <div class="welcome-box">
+                <h3>📝 开始之前，请先阅读</h3>
+                <p style="margin-bottom:10px;font-size:0.9em;">亲爱的家长/准妈妈，下面这些问题就像平常聊天一样，凭第一反应勾选就行。填完后系统会告诉您宝宝（或即将出生的宝宝）适合什么类型的奶粉，再推荐几款热销品牌参考。本测评结果仅供选奶参考，不替代医生诊断。</p>
+                <div class="detail-disclaimer">
+                    <strong>⚠️ 免责声明</strong><br>
+                    本自测表及推荐结果仅供家长参考，帮助了解宝宝可能适合的奶粉类型，<strong>不构成医疗建议</strong>。以下情况请务必咨询专业医生：
+                    <ul style="margin:6px 0;padding-left:18px;">
+                        <li>宝宝已确诊牛奶蛋白过敏，需使用深度水解或氨基酸配方</li>
+                        <li>宝宝出现严重湿疹、便血、持续腹泻等疑似过敏症状</li>
+                        <li>早产/低出生体重宝宝需使用高能量追长配方</li>
+                        <li>任何关于宝宝健康的疑问或担忧</li>
+                    </ul>
+                    <strong>母乳是婴儿最好的食物</strong>，鼓励妈妈在条件允许的情况下坚持母乳喂养。奶粉只是母乳不足或无法母乳喂养时的补充或替代选择。
+                </div>
+            </div>
+        `;
+        document.getElementById('navButtons').innerHTML = '<button onclick="startTest()" style="flex:1;">开始测试</button>';
+    }
+
+    function startTest(){
+        document.getElementById('topDisclaimer').style.display = 'block';
+        state.currentStepIndex = 0; state.stepsSequence = []; state.answers = {}; state.mode = null; state.hasElder = false;
+        renderStep("start");
+    }
+
+    function init(){ renderWelcome(); }
+
+    function buildSequence(){
+        let seq = ["start"];
+        if(state.mode==='baby') seq.push("babyInfo");
+        else if(state.mode==='pregnant') seq.push("pregnantInfo");
+        seq.push("family");
+        if(state.hasElder) seq.push("elder");
+        if(state.mode==='baby') seq.push("babySelf");
+        state.stepsSequence = seq;
+    }
+
+    function renderStep(stepName){
+        const qIds = steps[stepName]; if(!qIds) return;
+        buildSequence();
+        let html = '';
+        if(sectionTitles[stepName]) html += `<div class="section-title">${sectionTitles[stepName]}</div>`;
+        qIds.forEach(qId=>{
+            const q = questions[qId]; if(!q) return;
+            html += `<div class="question" data-qid="${qId}"><div class="q-title">${q.title}</div><div class="q-options">`;
+            q.options.forEach((opt,idx)=>{
+                const inputType = q.type==='multi'?'checkbox':'radio';
+                const name = `q_${qId}`;
+                const checked = state.answers[qId]?.includes(idx)?'checked':'';
+                const numLabel = idx + 1;
+                html += `<label class="option ${checked?'selected':''}"><input type="${inputType}" name="${name}" value="${idx}" ${checked} data-qid="${qId}" data-idx="${idx}"><span class="option-num">${numLabel}</span><span>${opt.text}</span></label>`;
+            });
+            html += `</div></div>`;
+        });
+        document.getElementById('questionnaire').innerHTML = html;
+        updateIndicator();
+        const total = state.stepsSequence.length, cur = state.currentStepIndex;
+        let nav = '';
+        if(cur>0) nav += `<button class="secondary" onclick="prevStep()">上一步</button>`;
+        if(cur<total-1) nav += `<button onclick="nextStep()">下一步</button>`;
+        else nav += `<button onclick="checkAndSubmit()">查看结果</button>`;
+        document.getElementById('navButtons').innerHTML = nav;
+    }
+
+    function updateIndicator(){
+        const ind = document.getElementById('stepIndicator');
+        const total = state.stepsSequence.length, cur = state.currentStepIndex;
+        let dots = '';
+        for(let i=0;i<total;i++){
+            let cls = 'step-dot';
+            if(i<cur) cls += ' done'; else if(i===cur) cls += ' active';
+            dots += `<span class="${cls}"></span>`;
+        }
+        ind.innerHTML = dots;
+    }
+
+    document.getElementById('questionnaire').addEventListener('change', function(e){
+        const input = e.target; if(input.tagName!=='INPUT') return;
+        const qId = input.dataset.qid, idx = parseInt(input.dataset.idx), q = questions[qId]; if(!q) return;
+        const container = input.closest('.q-options'), allLabels = container.querySelectorAll('.option');
+        if(q.type==='single'){
+            state.answers[qId] = [idx];
+            allLabels.forEach(l=>l.classList.remove('selected'));
+            input.parentElement.classList.add('selected');
+        }else{
+            if(!state.answers[qId]) state.answers[qId] = [];
+            const isNone = q.options[idx].text.includes('都没有')||q.options[idx].text.includes('都挺好')||q.options[idx].text.includes('都不明显')||q.options[idx].text.includes('都没')||q.options[idx].text.includes('没啥特别')||q.options[idx].text.includes('身体不错');
+            if(isNone && input.checked){
+                state.answers[qId] = [idx];
+                allLabels.forEach(l=>{l.classList.remove('selected'); l.querySelector('input').checked = false;});
+                input.parentElement.classList.add('selected'); input.checked = true;
+            }else if(isNone && !input.checked){
+                state.answers[qId] = state.answers[qId].filter(i=>i!==idx);
+                input.parentElement.classList.remove('selected');
+            }else{
+                if(input.checked){
+                    if(!state.answers[qId].includes(idx)) state.answers[qId].push(idx);
+                    input.parentElement.classList.add('selected');
+                }else{
+                    state.answers[qId] = state.answers[qId].filter(i=>i!==idx);
+                    input.parentElement.classList.remove('selected');
+                }
+                const noneIdx = q.options.findIndex(o=>o.text.includes('都没有')||o.text.includes('都挺好')||o.text.includes('都不明显')||o.text.includes('都没')||o.text.includes('没啥特别')||o.text.includes('身体不错'));
+                if(noneIdx!==-1 && state.answers[qId].includes(noneIdx)){
+                    state.answers[qId] = state.answers[qId].filter(i=>i!==noneIdx);
+                    const nl = container.querySelector(`.option input[data-idx="${noneIdx}"]`)?.parentElement;
+                    if(nl){ nl.classList.remove('selected'); nl.querySelector('input').checked = false; }
+                }
+            }
+        }
+    });
+
+    function nextStep(){
+        const curStep = state.stepsSequence[state.currentStepIndex];
+        const qIds = steps[curStep];
+        const missing = qIds.filter(id=>!state.answers[id]||state.answers[id].length===0);
+        if(missing.length>0){ alert(`请先完成：${missing.map(id=>questions[id]?.title||id).join('、')}`); return; }
+        if(curStep==='start') state.mode = state.answers['S0'][0]===0?'baby':'pregnant';
+        else if(curStep==='babyInfo') state.hasElder = state.answers['S1'][0]===1;
+        else if(curStep==='pregnantInfo') state.hasElder = state.answers['S1P'][0]===1;
+        state.currentStepIndex++;
+        buildSequence();
+        if(state.currentStepIndex>=state.stepsSequence.length) state.currentStepIndex = state.stepsSequence.length-1;
+        renderStep(state.stepsSequence[state.currentStepIndex]);
+    }
+
+    function prevStep(){
+        if(state.currentStepIndex>0){ state.currentStepIndex--; renderStep(state.stepsSequence[state.currentStepIndex]); }
+    }
+
+    function checkAndSubmit(){
+        const allMissing = [];
+        state.stepsSequence.forEach(s=>{ allMissing.push(...steps[s].filter(id=>!state.answers[id]||state.answers[id].length===0)); });
+        if(allMissing.length>0){ alert(`还有题目没完成：${allMissing.map(id=>questions[id]?.title||id).join('；')}`); return; }
+        showResult();
+    }
+
+    function calcScores(){
+        let s={A:0,B:0,C:0,D:0,E:0};
+        for(let qid in state.answers){
+            const q = questions[qid]; if(!q) continue;
+            state.answers[qid].forEach(idx=>{
+                const sc = q.options[idx]?.scores; if(sc) for(let d in sc) s[d] += sc[d];
+            });
+        }
+        return s;
+    }
+
+    function hasFoodAllergyClue(){
+        const b5 = state.answers['B5'] || [];
+        const b8 = state.answers['B8'] || [];
+        const hasBlood = b5.includes(1);
+        const hasBabyFoodAllergy = b8.includes(4);
+        return hasBlood || hasBabyFoodAllergy;
+    }
+
+    function getResultKey(scores,isPregnant){
+        const {A,B,C,D,E} = scores;
+        if(isPregnant){
+            if(A>=4) return 'preg_A_high';
+            if(A>=2) return 'preg_A_mid';
+            if(B>=5) return 'preg_B_high';
+            if(B>=3) return 'preg_B_mid';
+            if(C>=5||state.answers['F7']?.[0]===1) return 'preg_C';
+            if(D>=5) return 'preg_D';
+            if(E>=3) return 'preg_E';
+            if(state.hasElder && A>=2 && (state.answers['G1']||[]).some(i=>[0,1,2].includes(i))) return 'preg_elder';
+            return 'preg_normal';
+        }else{
+            if(A>=5 && hasFoodAllergyClue()) return 'A_very_high';
+            if(A>=5) return 'A_high';
+            if(A>=3) return 'A_mid';
+            if(A>=2) return 'A_mid';
+            if(state.answers['B4']?.[0]===1) return 'diarrhea';
+            if(state.answers['B4']?.[0]===0) return 'constipation';
+            if(B>=7) return 'B_very_high';
+            if(B>=6) return 'B_high';
+            if(B>=3) return 'B_mid';
+            if(C>=7) return 'C_high';
+            if(C>=5) return 'C_mid';
+            if(D>=5) return 'D_high';
+            if(D>=3 && C>=3) return 'D_mid_C';
+            if(E>=7) return 'E_high';
+            if(E>=5) return 'E_mid';
+            return 'normal';
+        }
+    }
+
+    const resultLib = {
+        'A_very_high':{
+            title:"过敏极高风险",
+            components:"给宝宝选奶粉的时候，重点看配料表里有没有这几个成分，它们对过敏宝宝特别重要：<br><br>"+
+                "<strong>深度水解乳清蛋白</strong>——把大分子蛋白切得特别碎，宝宝身体认不出来，就不容易把它当敌人攻击。普通奶粉里的完整蛋白对过敏宝宝来说太大了，容易触发过敏。<br>"+
+                "<strong>MCT（中链甘油三酯）</strong>——一种特殊的脂肪，不用消化就能直接吸收。过敏宝宝的肠道通常比较弱，这种脂肪不给肠道增加负担，还能快速提供能量。<br>"+
+                "另外要留意，如果配料表里还有完整的乳清蛋白或酪蛋白，说明这不是深度水解配方，不适合现在的情况。",
+            explanation:"从您勾选的情况来看，宝宝有明确的食入性过敏线索（如便血或食物过敏），需要警惕牛奶蛋白过敏。建议在医生指导下使用深度水解配方。如果深度水解还不行，需升级到氨基酸配方。",
+            brands:[["圣桐特医","深爱敏佳","深度水解配方，把蛋白切碎避免过敏，特别添加MCT帮助脂肪吸收","国产"],["雀巢","肽敏舒","深度水解含乳糖版本，口感好，适合没有腹泻的过敏宝宝","进口"],["雀巢","蔼儿舒","深度水解无乳糖版本，过敏同时又拉肚子的宝宝选这个","进口"],["圣桐特医","臻爱敏佳","氨基酸配方，深度水解还不行的时候用，需要医生处方","国产"],["雀巢","恩敏舒","进口氨基酸配方，需要医生指导，适合极重度过敏的宝宝","进口"]],
+            warning:"深度水解和氨基酸配方属于特殊医学用途食品，需要在医生指导下使用。建议先带宝宝看看医生，确认是否需要这类配方，不要自行购买使用。"
+        },
+        'A_high':{
+            title:"高过敏风险",
+            components:"给宝宝选奶粉的时候，重点留意这几个成分，对又怕过敏又消化弱的宝宝很友好：<br><br>"+
+                "<strong>部分水解乳清蛋白</strong>——蛋白被提前切成了小段，比完整蛋白温和很多。它不像深度水解那么彻底，但日常防敏足够，同时比完整蛋白好消化，不容易给肠道添负担。<br>"+
+                "<strong>核苷酸</strong>——帮助宝宝的免疫系统慢慢成熟。免疫系统发育好了，对各种东西的耐受性也会提高，不容易动不动就过敏。<br>"+
+                "<strong>DHA</strong>——大脑和视网膜的基础营养，不管选什么奶粉，这个成分都值得看一眼含量。",
+            explanation:"宝宝有较高的过敏风险（家族史或皮肤/呼吸道表现明显），但没有明确的食入性过敏证据。选部分水解配方预防即可，不需要深度水解。这类奶粉比普通奶粉贵一点，但比深度水解实惠很多。",
+            brands:[["圣桐特医","特爱敏佳","特配级部分水解，含益生菌Bb-12，防敏专业度最高，本店主推","国产"],["雀巢","超启能恩","进口部分水解基础款，价格亲民，日常防敏足够用","进口"],["飞鹤","超级飞帆","适度水解蛋白+乳铁蛋白+核苷酸，国产防敏性价比之选","国产"],["美赞臣","亲舒","部分水解+DHA，防敏同时兼顾大脑发育","进口"],["伊利","金领冠睿护","乳铁蛋白+核苷酸，通过免疫调节辅助降低过敏风险","国产"]]
+        },
+        'A_mid':{
+            title:"中度过敏风险",
+            components:"给宝宝选奶粉的时候，留意这几个方面就行：<br><br>"+
+                "<strong>乳清蛋白比例</strong>——看配料表，乳清蛋白排在酪蛋白前面，说明好消化的蛋白占比高。这种配方更接近母乳的蛋白结构，过敏风险相对低。<br>"+
+                "<strong>核苷酸</strong>——帮助免疫系统发育，对降低过敏风险有辅助作用，很多中高端配方都有加。<br>"+
+                "<strong>益生菌</strong>——温和调理肠道。肠道是最大的免疫器官，肠道好了，过敏的概率也会降低。",
+            explanation:"有一定过敏风险但不算严重，选乳清蛋白比例高的普通配方或含核苷酸的配方即可。如果想更放心，也可以选部分水解。",
+            brands:[["伊利","珍护","三代OPO+双重益生菌，乳清蛋白比例贴近母乳，日常营养够用","国产"],["伊利","育护","OPO+双益生菌+α+β蛋白，性价比很高，基础营养做得很全面","国产"],["圣桐特医","特爱敏佳","如果想更重视防敏就选这个，部分水解+益生菌，一步到位更安心","国产"],["飞鹤","星飞帆","OPO+CPP+益生元，国产老牌子口碑稳","国产"],["爱他美","白金版","DHA含量高+NuMMOs益生元，进口品牌里脑力和肠道兼顾得不错的一款","进口"]]
+        },
+        'B_very_high':{
+            title:"消化极度困难",
+            components:"给宝宝选奶粉的时候，这几个成分是解决消化问题的关键：<br><br>"+
+                "<strong>OPO结构脂</strong>——配料表里找“1,3-二油酸-2-棕榈酸甘油三酯”这个化学名，它就是让便便变软的核心成分。它能让脂肪和钙不结合在一起形成硬块，宝宝拉臭臭就不费劲了。<br>"+
+                "<strong>益生元（GOS/FOS）</strong>——水溶性膳食纤维，帮助肠道蠕动。便便在肠道里待久了水分被吸干就会变硬，蠕动快了便便就不会干结。<br>"+
+                "<strong>CPP（酪蛋白磷酸肽）</strong>——促进钙铁锌吸收。消化弱的宝宝吸收功能通常也偏弱，这个成分能帮营养更好地被利用。<br>"+
+                "<strong>A2蛋白</strong>——天然亲和型蛋白，比普通牛奶里的A1蛋白不容易引起胀气和肚子不舒服。",
+            explanation:"宝宝消化比较吃力，便便干硬或者经常拉奶瓣。选高含量OPO+A2蛋白组合的配方最对症，能软化大便、减少胀气，是目前解决消化问题很成熟的技术。",
+            brands:[["君乐宝","诠适爱","30%小分子蛋白+A2+专利OPO+双益生元+CPP，消化顶配","国产"],["伊利","珍护铂萃","2.75倍顶量OPO+100%鲜活A2生牛乳+双益生菌","国产"],["伊利","珍护","三代OPO+双重益生菌，消化经典款，价位适中","国产"],["飞鹤","星飞帆","OPO+CPP+益生元GOS，三样核心消化成分都齐了","国产"],["爱他美","卓萃","进口OPO配方+NuMMOs益生元，模拟母乳低聚糖，肠道调理做得细致","进口"]]
+        },
+        'B_high':{
+            title:"消化强需求",
+            components:"给宝宝选奶粉的时候，重点看这几个成分：<br><br>"+
+                "<strong>OPO结构脂</strong>——消化方面的核心成分，含量越高对软化大便越有帮助。<br>"+
+                "<strong>益生元（GOS/FOS）</strong>——帮助肠道蠕动，让便便顺利排出，不容易在肠道里变干变硬。<br>"+
+                "<strong>CPP</strong>——促进钙吸收，钙吸收好了不容易形成钙皂堵住肠道，间接帮助排便。",
+            explanation:"主要是消化问题，选OPO含量高的配方就行。各品牌都有专门的消化系列，比基础款贵一点但效果明显。",
+            brands:[["君乐宝","诠适爱","30%小分子+A2+OPO+双益生元，消化线的顶配选手","国产"],["伊利","珍护","三代OPO+双重益生菌，消化经典款，市场口碑很好","国产"],["伊利","珍护铂萃","OPO含量更高（2.75倍），预算充足的话效果更好","国产"],["君乐宝","至臻","OPO+CPP，价格比诠适爱亲民，消化追长都能兼顾","国产"],["飞鹤","星飞帆","OPO+CPP+益生元，国产消化线里的常青款","国产"]]
+        },
+        'B_mid':{
+            title:"轻度消化不适",
+            components:"给宝宝选奶粉的时候，留意这几个成分就够了：<br><br>"+
+                "<strong>A2-β酪蛋白</strong>——配料表标了“A2蛋白”的就是。普通牛奶有A1和A2两种蛋白，A1容易让肚子胀气，A2就温和很多。选A2奶源的奶粉，对肠胃娇气的宝宝特别友好。<br>"+
+                "<strong>羊乳清蛋白</strong>——如果选羊奶粉，羊奶天然是小分子结构，脂肪球比牛奶小，消化起来负担更轻。<br>"+
+                "<strong>益生元</strong>——温和调理肠道，不需要太猛的成分，日常维护就够。",
+            explanation:"宝宝肠胃比较娇气，但不算严重。选A2蛋白或羊奶配方就行，天然温和，不需要特配粉。",
+            brands:[["君乐宝","诠适爱","30%小分子+A2+OPO，消化温和但营养不缩水","国产"],["宜品","欧仕达","纯羊乳蛋白，羊奶天然小分子，比牛奶好吸收","国产"],["佳贝艾特","悦护","纯羊乳蛋白+OPO，进口羊奶粉里口碑很好","进口"],["伊利","珍护铂萃","100%鲜活A2生牛乳+高含量OPO，A2奶源亲和肠胃","国产"],["a2","至初","专注A2蛋白，进口品牌里A2的标杆，肠胃敏感的宝宝喝了不容易闹肚","进口"]]
+        },
+        'diarrhea':{
+            title:"腹泻期",
+            components:"宝宝拉肚子的时候，选奶粉要特别留意这几个成分：<br><br>"+
+                "<strong>无乳糖</strong>——配料表里不含“乳糖”就对了。拉肚子的时候肠道里消化乳糖的酶会暂时不够用，普通奶粉里的乳糖会让腹泻加重。先让肠道休息几天，不碰乳糖。<br>"+
+                "<strong>核苷酸</strong>——帮助修复拉肚子受损的肠道黏膜。肠黏膜修复好了，消化功能才能恢复。<br>"+
+                "<strong>锌</strong>——拉肚子的时候身体会流失很多锌，配方里锌含量足的话，能帮肠道更快恢复。",
+            explanation:"宝宝正在拉肚子，肠道里消化乳糖的酶会暂时不够用，普通奶粉里的乳糖会让腹泻加重。这时候需要无乳糖配方来让肠道休息。一般喝3-7天，大便成形了就慢慢换回正常配方。无乳糖配方属于特殊奶粉，不要长期喝。",
+            brands:[["圣桐特医","特爱瑞安","无乳糖配方，专门针对腹泻期，让肠道暂时不碰乳糖好好休息","国产"],["雀巢","安儿宁AL110","进口无乳糖配方，额外加了核苷酸帮助肠道修复","进口"],["圣桐特医","特爱宜能","部分水解+低乳糖，腹泻好了之后用这个过渡，平稳换奶不反复","国产"],["圣桐特医","特爱敏佳","部分水解+益生菌Bb-12，腹泻完全好了之后如果有过敏风险，用这个巩固肠道","国产"],["飞鹤","星飞帆","OPO+益生元，腹泻好了之后如果没有过敏风险，用这个恢复正常喂养","国产"]],
+            tip:"转奶顺序：特爱瑞安（拉肚子时喝3-7天）→ 大便成形了换特爱宜能（过渡1-2周）→ 稳定了换特爱敏佳（有过敏风险）或诠适爱/星飞帆（无过敏风险）",
+            warning:"如果腹泻超过7天没有好转，或伴有发烧、精神萎靡，请及时就医。"
+        },
+        'constipation':{
+            title:"便秘型",
+            components:"宝宝便便干硬、拉臭臭费劲，选奶粉时重点关注这几个成分：<br><br>"+
+                "<strong>OPO结构脂</strong>——对便秘最核心的成分。它能不让脂肪和钙抱在一起变成硬块，便便自然就软了。<br>"+
+                "<strong>益生元（GOS/FOS）</strong>——帮助肠道蠕动起来。肠道动得快，便便在肚子里待的时间短，水分不会被吸干，就不容易变硬。<br>"+
+                "<strong>CPP</strong>——促进钙吸收。钙吸收好了，多余的钙不会跑到肠道里形成“钙皂”堵住便便。",
+            explanation:"宝宝就是便便干硬、拉臭臭费劲，没有其他问题。选OPO含量高的配方最对症。OPO能软化大便，配合益生元让肠道动起来。",
+            brands:[["君乐宝","诠适爱","专利OPO+双益生元，OPO含量高，软化大便效果好","国产"],["伊利","珍护铂萃","2.75倍OPO是目前市面上很高的含量，对付便秘很给力","国产"],["伊利","珍护","三代OPO+双重益生菌，便秘宝宝的经典选择","国产"],["君乐宝","至臻","OPO+CPP，价格亲民，便秘和追长可以一起解决","国产"],["飞鹤","星飞帆","OPO+CPP+益生元，软化大便三件套齐了，国产口碑款","国产"]]
+        },
+        'C_high':{
+            title:"免疫力极需加强",
+            components:"给宝宝提升抵抗力，选奶粉时重点看这几个成分：<br><br>"+
+                "<strong>乳铁蛋白</strong>——母乳里重要的免疫成分，能直接帮助宝宝抵抗病菌。含量越高越好，有些品牌会直接标出每100g含多少毫克。<br>"+
+                "<strong>HMO（母乳低聚糖）</strong>——母乳里第三多的成分，作用是养好肠道里的好菌群。肠道是人体最大的免疫器官，肠道菌群养好了，免疫力自然强。<br>"+
+                "<strong>核苷酸</strong>——免疫细胞的“建筑材料”，帮助宝宝的免疫系统发育成熟。<br>"+
+                "<strong>益生菌</strong>——直接补充好菌，和HMO搭配效果更好，一个养菌一个补菌。",
+            explanation:"宝宝免疫力需要重点提升。选高含量乳铁蛋白+HMO组合的配方，一个直接杀菌，一个养好肠道菌群，双管齐下提升抵抗力。",
+            brands:[["飞鹤","迹萃","乳铁蛋白含量高达500mg/100g，是目前的顶配水平，再加上8重HMO和150亿益生菌","国产"],["皇家美素佳儿","美素佳儿","高含量乳铁蛋白，进口品牌里免疫力的标杆","进口"],["优博","瑞霂","高乳铁蛋白+免疫球蛋白，双重免疫成分","国产"],["伊利","珍护铂萃","36倍HMO+95%纯度乳铁蛋白，HMO和乳铁蛋白都配齐了","国产"],["美赞臣","蓝臻","乳铁蛋白+MFGM，免疫和脑力可以同时补","进口"]]
+        },
+        'C_mid':{
+            title:"免疫轻度需求",
+            components:"宝宝免疫力日常维护，留意这几个成分就行：<br><br>"+
+                "<strong>乳铁蛋白</strong>——有就可以，不需要追求顶配含量。中端配方加的乳铁蛋白日常维护够用了。<br>"+
+                "<strong>核苷酸</strong>——很多中端配方都有，基础免疫支持。<br>"+
+                "<strong>益生菌/益生元</strong>——养好肠道菌群，间接提升免疫力。肠道好了，身体自然少生病。",
+            explanation:"免疫力有点弱但不算严重。选含乳铁蛋白或核苷酸的中高端配方日常维护就行，比基础款多花了一点免疫方面的成本，但比顶配实惠很多。",
+            brands:[["伊利","珍护铂萃","含乳铁蛋白和HMO，适合日常维护","国产"],["三元","爱力优","MFGM+乳铁蛋白+OPO，国产全面型选手","国产"],["优博","瑞霂","高乳铁蛋白，价格比顶配亲民","国产"],["飞鹤","臻爱倍护","OPO+乳铁蛋白+核苷酸，消化和免疫一起抓","国产"],["君乐宝","旗帜红钻","乳铁蛋白+OPO+益生元，国产性价比免疫款","国产"]]
+        },
+        'D_high':{
+            title:"脑视力高需求",
+            components:"您特别看重宝宝大脑和眼睛发育，选奶粉时重点关注这几个成分：<br><br>"+
+                "<strong>DHA（二十二碳六烯酸）</strong>——大脑和视网膜最基础的营养，相当于大脑的“建筑材料”。含量越高越好，直接看营养成分表里的数字。<br>"+
+                "<strong>MFGM（乳脂球膜）</strong>——母乳里帮助神经发育的活性成分，让大脑神经连接更紧密，反应更快。<br>"+
+                "<strong>叶黄素</strong>——专门保护视网膜的，像眼睛的“天然太阳镜”，过滤有害蓝光。<br>"+
+                "<strong>ARA</strong>——和DHA是黄金搭档，一起帮大脑发育。",
+            explanation:"您特别看重宝宝大脑和眼睛的发育。选高DHA+MFGM或叶黄素组合的配方，三样都有的就是脑视力顶配。",
+            brands:[["飞鹤","卓睿","DHA/ARA+叶黄素+CPP，国产脑力奶粉热门款","国产"],["伊利","塞纳牧","有机OPO+高量DHA+益生菌，有机奶源","国产"],["爱他美","白金版","DHA+NuMMOs益生元，进口经典款","进口"],["三元","爱力优","MFGM+乳铁蛋白+OPO，含MFGM帮助神经发育","国产"],["惠氏","铂臻","脑磷脂群+DHA，专注脑发育的进口标杆","进口"]]
+        },
+        'D_mid_C':{
+            title:"脑视力+免疫双需",
+            components:"脑力和免疫力都想加强，这几个成分能一步到位：<br><br>"+
+                "<strong>MFGM（乳脂球膜）</strong>——管脑神经发育，让大脑连接更紧密。<br>"+
+                "<strong>乳铁蛋白</strong>——管身体抵抗力，直接帮宝宝抵抗病菌。<br>"+
+                "<strong>DHA</strong>——管大脑和眼睛的基础营养。<br>"+
+                "MFGM和乳铁蛋白都是母乳里的核心活性成分，一个管脑子一个管身体，两个都有的配方一般就是品牌的旗舰款了。",
+            explanation:"脑力和免疫力都想加强。选MFGM+乳铁蛋白组合的配方，一般是品牌的旗舰款，价格比较贵，但两个核心需求一步到位。",
+            brands:[["美赞臣","蓝臻","乳铁蛋白+MFGM+DHA，免疫脑力双修","进口"],["三元","爱力优","MFGM+乳铁蛋白+OPO，国产均衡型","国产"],["伊利","珍护铂萃","18大活性脑营养群+乳铁蛋白，全能选手","国产"],["飞鹤","卓睿","DHA+叶黄素，脑视力专长","国产"],["惠氏","铂臻","脑磷脂群+DHA，脑发育深入配方","进口"]]
+        },
+        'E_high':{
+            title:"急需追赶生长",
+            components:"宝宝需要追长，选奶粉时重点关注这几个指标：<br><br>"+
+                "<strong>能量密度</strong>——看营养成分表里的“能量”值。普通奶粉每100毫升约65-68千卡，追长配方能做到74千卡以上，相当于同样的奶量能多摄入更多能量。<br>"+
+                "<strong>MCT（中链甘油三酯）</strong>——一种特殊脂肪，不用消化就能直接吸收供能。早产宝宝肠道功能弱，这种脂肪不给肠道增加负担，快速提供追长需要的能量。<br>"+
+                "<strong>CPP</strong>——促进钙吸收。钙够了骨骼才能长，追长不光是长肉，骨骼发育同样重要。<br>"+
+                "<strong>蛋白质含量</strong>——追长需要足够的蛋白质做“建筑材料”，可以看看营养成分表里的蛋白质含量。",
+            explanation:"宝宝是早产或出生体重偏低，需要高能量配方来追长。普通奶粉的能量密度不够，需要用特配的高能量奶粉。需要在医生指导下使用，把体重和身高追到正常水平后，再换成普通配方。",
+            brands:[["圣桐特医","特爱安能","能量密度74kcal/100ml，专门给早产低体重宝宝追长用","国产"],["雀巢","小佳膳","高能量+全面营养，适合长期追赶","进口"],["雀巢","早启能恩","高能量+部分水解，温和好消化","进口"],["圣桐特医","特爱茁益","高蛋白+高钙，适合1岁以上追高长肉","国产"],["雅培","小安素","高能量+全面营养，适合1岁以上挑食瘦小宝宝","进口"]],
+            warning:"高能量追长配方属于特殊医学用途食品，需要在医生指导下使用。追到正常体重后转普通配方。"
+        },
+        'E_mid':{
+            title:"追长为主",
+            components:"宝宝长得慢，选奶粉时留意这几个成分：<br><br>"+
+                "<strong>CPP（酪蛋白磷酸肽）</strong>——促进钙铁锌吸收的关键成分。钙吸收好了，骨骼才能长。这个成分就像是给钙开了“绿色通道”，让钙更容易被身体利用。<br>"+
+                "<strong>钙含量</strong>——看营养成分表里的钙。长得慢的宝宝钙一定要够，骨骼发育的基础就是这个。<br>"+
+                "<strong>OPO结构脂</strong>——帮助脂肪和钙吸收，间接促进能量利用。消化好营养才能被充分利用。",
+            explanation:"宝宝长得慢但消化没问题。选含CPP+高钙的配方，CPP促进钙吸收，钙够了骨骼才能长。这类奶粉比基础款多花了一点吸收方面的成本，但比免疫和脑力款实惠。",
+            brands:[["君乐宝","至臻","OPO+CPP+高钙，追长性价比之选","国产"],["君乐宝","诠适爱","CPP+OPO+A2，消化追长兼顾","国产"],["伊利","珍护铂萃","高含量OPO+CPP，全能配方","国产"],["伊利","珍护","OPO+CPP，经典追长款","国产"],["飞鹤","星飞帆","OPO+CPP+益生元，消化好才能长得好","国产"]]
+        },
+        'normal':{
+            title:"基础均衡型",
+            components:"宝宝各方面都挺好，选奶粉不用盯着某个成分，看这几个基础的就够了：<br><br>"+
+                "<strong>OPO结构脂</strong>——基础消化支持。现在很多常规配方都有加，帮助脂肪和钙吸收。<br>"+
+                "<strong>益生元（GOS/FOS）</strong>——日常肠道维护，让肠道菌群保持健康。<br>"+
+                "<strong>DHA</strong>——基础脑力营养，有就行，不用追求高含量。<br>"+
+                "<strong>乳清蛋白</strong>——看乳清蛋白和酪蛋白的比例，乳清蛋白多的配方更好消化，更贴近母乳。",
+            explanation:"宝宝各方面情况都挺好，没有特殊需求。选营养全面的常规配方就行，工艺成熟、价格实惠，能满足宝宝日常生长需求。不用多花冤枉钱，基础款就够用。",
+            brands:[["伊利","育护","OPO+双益生菌+α+β蛋白+DHA，基础营养全面，价格亲民","国产"],["伊利","珍护","三代OPO+双重益生菌，经典款","国产"],["爱他美","白金版","DHA+NuMMOs，进口经典","进口"],["君乐宝","至臻","OPO+CPP，国产性价比之选","国产"],["飞鹤","星飞帆","OPO+CPP+益生元，国产口碑款","国产"]]
+        },
+        'preg_A_high':{
+            title:"过敏风险较高（待产备奶）",
+            components:"给宝宝准备待产包的时候，留意这几个成分：<br><br>"+
+                "<strong>部分水解乳清蛋白</strong>——配料表第一项看是不是“部分水解乳清蛋白粉”。蛋白提前切小了，宝宝出生后第一口奶就不容易触发过敏。比发现问题再换奶粉省心很多。<br>"+
+                "<strong>益生菌Bb-12</strong>——帮新生儿建立好菌群。宝宝刚出生肠道是“空白”的，好菌先占位，有害菌就不容易扎根，湿疹风险也会降低。<br>"+
+                "<strong>DHA</strong>——基础脑力营养，孕期和哺乳期都需要，选奶粉时顺便看一眼含量。",
+            explanation:"根据您和家人的过敏情况，宝宝出生后过敏风险偏高。建议待产包里准备一罐部分水解配方，产后一开始就喝这个，比发现问题再换更省心。部分水解是孕妈妈备奶防敏的顶配选择，不需要提前准备深度水解或氨基酸——那是宝宝出生后医生来判断的。",
+            brands:[["圣桐特医","特爱敏佳","特配级部分水解+益生菌Bb-12，本店孕妈首推","国产"],["雀巢","超启能恩","进口部分水解基础款","进口"],["飞鹤","超级飞帆","适度水解+乳铁蛋白+核苷酸，国产性价比","国产"],["美赞臣","亲舒","部分水解+DHA，防敏兼顾脑力","进口"],["伊利","金领冠睿护","乳铁蛋白+核苷酸，辅助防敏","国产"]],
+            tip:"准备1-2罐。出生后出现严重湿疹、便血，及时就医。"
+        },
+        'preg_A_mid':{
+            title:"过敏风险中等（待产备奶）",
+            components:"准备待产包时，留意这几个方面：<br><br>"+
+                "<strong>乳清蛋白占比</strong>——乳清蛋白在配料表排前面的配方更好消化，更贴近母乳的蛋白结构。<br>"+
+                "<strong>核苷酸</strong>——辅助免疫系统发育，很多中端配方都有。<br>"+
+                "<strong>益生菌</strong>——温和调理，帮新生儿肠道打好基础。",
+            explanation:"家里有一些过敏情况但不算严重。可以先准备含小分子蛋白或核苷酸的普通配方，成本跟普通奶粉差不多。如果想更放心一点，选部分水解更保险。",
+            brands:[["伊利","珍护","三代OPO+双重益生菌","国产"],["伊利","育护","OPO+双益生菌+α+β蛋白","国产"],["圣桐特医","特爱敏佳","部分水解+益生菌，更保险","国产"],["飞鹤","星飞帆","OPO+CPP+益生元","国产"],["雀巢","超启能恩","部分水解+益生菌，进口备选","进口"]]
+        },
+        'preg_B_high':{
+            title:"消化困难风险高（待产备奶）",
+            components:"准备待产包时，这几个成分对肠胃娇气的宝宝很友好：<br><br>"+
+                "<strong>OPO结构脂</strong>——软化大便、减少胀气。新生儿肠道还没发育好，这个成分能减少很多消化上的小麻烦。<br>"+
+                "<strong>A2-β酪蛋白</strong>——天然亲和型蛋白，不容易引起肚子胀气。比普通牛奶温和很多。<br>"+
+                "<strong>益生元</strong>——帮助新生儿肠道蠕动，预防便秘。",
+            explanation:"家里人肠胃偏弱，宝宝出生后肠胃可能比较娇气。建议准备好消化的配方，比如含OPO的、A2蛋白的、或者羊奶粉。这些都比普通牛奶温和。",
+            brands:[["君乐宝","诠适爱","30%小分子+A2+OPO","国产"],["伊利","珍护铂萃","A2奶源+高含量OPO","国产"],["圣桐特医","特爱敏佳","部分水解+益生菌，温和好消化","国产"],["宜品","欧仕达","纯羊乳蛋白，小分子好吸收","国产"],["佳贝艾特","悦护","进口羊奶+OPO","进口"]]
+        },
+        'preg_B_mid':{
+            title:"消化轻度风险（待产备奶）",
+            components:"准备待产包时，选温和好消化的配方就行，关注这两个方面：<br><br>"+
+                "<strong>A2蛋白</strong>——天然亲和，不容易引起胀气，对新生儿肠道友好。<br>"+
+                "<strong>益生元</strong>——帮助肠道蠕动，预防新生儿常见的排便不畅。",
+            explanation:"准备温和好消化的常规配方即可，比如含A2蛋白或益生元的系列。",
+            brands:[["君乐宝","诠适爱","30%小分子+A2+OPO","国产"],["伊利","珍护铂萃","A2奶源+OPO","国产"],["圣桐特医","特爱敏佳","部分水解+益生菌","国产"],["宜品","欧仕达","纯羊乳蛋白","国产"],["佳贝艾特","悦护","进口羊奶+OPO","进口"]]
+        },
+        'preg_C':{
+            title:"免疫薄弱风险（待产备奶）",
+            components:"剖腹产宝宝没有经过产道，肠道菌群建立比顺产宝宝慢，准备待产包时重点关注这几个成分：<br><br>"+
+                "<strong>HMO（母乳低聚糖）</strong>——帮宝宝快速建立肠道菌群。剖腹产宝宝缺的就是这个环节，HMO能弥补一部分。<br>"+
+                "<strong>乳铁蛋白</strong>——直接提升新生儿抵抗力，帮助宝宝抵抗外界病菌。<br>"+
+                "<strong>益生菌Bb-12</strong>——剖腹产宝宝没经过产道，菌群建立慢，额外补充益生菌能帮宝宝更快建立肠道屏障。",
+            explanation:"剖腹产宝宝没有经过产道，肠道菌群建立比顺产宝宝慢一些，免疫力起点可能偏低。建议准备含HMO或乳铁蛋白的配方，帮宝宝把肠道免疫屏障建立起来。",
+            brands:[["飞鹤","迹萃","500mg乳铁+8重HMO+150亿益生菌，免疫顶配","国产"],["皇家美素佳儿","美素佳儿","高乳铁蛋白，进口标杆","进口"],["优博","瑞霂","高乳铁蛋白+免疫球蛋白","国产"],["伊利","珍护铂萃","36倍HMO+乳铁蛋白","国产"],["圣桐特医","特爱敏佳","部分水解+益生菌，适合剖腹产菌群建立","国产"]]
+        },
+        'preg_D':{
+            title:"脑视力风险（待产备奶）",
+            components:"有高度近视家族史或特别看重脑眼发育，准备待产包时关注这几个成分：<br><br>"+
+                "<strong>DHA</strong>——大脑和视网膜的核心营养，含量越高越好。胎儿期和新生儿期是大脑发育的关键窗口期。<br>"+
+                "<strong>MFGM（乳脂球膜）</strong>——帮助神经发育，让大脑连接更紧密。<br>"+
+                "<strong>叶黄素</strong>——专门保护视网膜，像眼睛的“天然防护层”。",
+            explanation:"您和家人有高度近视，或者特别看重宝宝大脑和眼睛发育。建议准备高DHA+MFGM或叶黄素的配方。",
+            brands:[["飞鹤","卓睿","DHA/ARA+叶黄素","国产"],["伊利","塞纳牧","有机+高DHA","国产"],["爱他美","白金版","DHA+NuMMOs","进口"],["三元","爱力优","MFGM+乳铁蛋白+DHA","国产"],["惠氏","铂臻","脑磷脂群+DHA","进口"]]
+        },
+        'preg_E':{
+            title:"追长风险（待产备奶）",
+            components:"孕期有糖尿病或高血压，准备待产包时关注这几个成分：<br><br>"+
+                "<strong>CPP</strong>——促进钙吸收。如果宝宝出生后偏小，钙吸收好了骨骼才能追上。<br>"+
+                "<strong>OPO</strong>——帮助脂肪和钙吸收，消化好营养才能被充分利用。<br>"+
+                "不用一出生就选高能量配方，正常好消化的配方就行，观察宝宝的生长情况再调整。",
+            explanation:"孕期有糖尿病或高血压，宝宝出生后可能在体重方面需要额外关注。不用一出生就选高能量配方，正常好消化的配方就行，观察宝宝的生长情况再调整。",
+            brands:[["君乐宝","诠适爱","OPO+A2","国产"],["伊利","珍护","OPO+双重益生菌","国产"],["君乐宝","至臻","OPO+CPP","国产"],["飞鹤","星飞帆","OPO+CPP","国产"],["圣桐特医","特爱敏佳","部分水解+益生菌","国产"]]
+        },
+        'preg_elder':{
+            title:"哥哥/姐姐过敏严重（待产备奶）",
+            components:"哥哥/姐姐已经有明确的过敏情况，二胎备奶时重点关注这几个成分：<br><br>"+
+                "<strong>部分水解乳清蛋白</strong>——把蛋白提前切小，降低过敏触发概率。老大的情况就是最好的“预警信号”，老二大概率也需要防敏。<br>"+
+                "<strong>益生菌Bb-12</strong>——帮新生儿建立好菌群，降低湿疹风险。很多研究发现益生菌对预防过敏有帮助。",
+            explanation:"哥哥/姐姐已经有明确的过敏情况，二胎的过敏概率确实会更高。建议直接准备部分水解配方来预防，因为老大的情况是最好的“预警信号”。不用提前备深度水解，出生后密切观察，如果真出现问题再就医评估。",
+            brands:[["圣桐特医","特爱敏佳","特配级部分水解+益生菌Bb-12","国产"],["雀巢","超启能恩","进口部分水解基础款","进口"],["飞鹤","超级飞帆","适度水解+乳铁蛋白+核苷酸","国产"],["美赞臣","亲舒","部分水解+DHA","进口"],["伊利","金领冠睿护","乳铁蛋白+核苷酸","国产"]],
+            warning:"出生后密切关注皮肤和便便，一旦出现血丝便、严重湿疹，马上就医。"
+        },
+        'preg_normal':{
+            title:"无特殊风险（待产备奶）",
+            components:"宝宝大概率健康，准备待产包时看这几个基础成分就行：<br><br>"+
+                "<strong>乳清蛋白</strong>——选乳清蛋白比例高的配方更好消化，贴近母乳。<br>"+
+                "<strong>DHA</strong>——基础脑力营养，有就行，不用追求高含量。<br>"+
+                "<strong>益生元</strong>——日常肠道维护，帮新生儿肠道打好基础。",
+            explanation:"根据您提供的信息，宝宝大概率是健康的。准备一罐常规优质配方就行，不需要特别的功能性奶粉。产后根据实际情况再决定是否继续用，母乳喂养的话奶粉只是备用。",
+            brands:[["伊利","育护","OPO+双益生菌+α+β蛋白+DHA，基础全面","国产"],["伊利","珍护","三代OPO+双重益生菌","国产"],["爱他美","白金版","DHA+NuMMOs","进口"],["飞鹤","星飞帆","OPO+CPP+益生元","国产"],["君乐宝","至臻","OPO+CPP","国产"]]
+        }
+    };
+
+    function getScoreExplain(scores){
+        const {A,B,C,D,E} = scores;
+        let html = '';
+        html += `<span class="dim-title">🛡️ 防敏（得分${A}）：</span>`;
+        if(A>=5 && hasFoodAllergyClue()) html += '得分较高，且存在明确的食入性过敏线索（如便血或食物过敏），需要高度警惕牛奶蛋白过敏，建议在医生指导下使用深度水解配方。<br>';
+        else if(A>=5) html += '得分较高，但主要是皮肤或呼吸道过敏表现，没有明确的食入性过敏证据。建议选用部分水解配方预防，暂时不需要深度水解。<br>';
+        else if(A>=3) html += '得分中等，存在一定过敏风险。可以选用部分水解配方或乳清蛋白比例高的奶粉，日常做好预防。<br>';
+        else html += '得分不高，过敏风险较低。正常配方即可，不需要刻意选择防敏配方。<br>';
+        html += `<span class="dim-title">🍼 消化（得分${B}）：</span>`;
+        if(B>=7) html += '得分较高，消化吸收需要特别关注。建议选择高OPO、益生菌丰富的配方，帮助软化大便、减少胀气。<br>';
+        else if(B>=6) html += '得分中等偏高，消化方面有一些较明显的状况。可以选含OPO和益生元的配方，帮助肠道更好地工作。<br>';
+        else if(B>=3) html += '得分中等，消化方面有一些小状况。可以选A2蛋白或羊奶配方，温和好消化。<br>';
+        else html += '得分不高，消化功能正常。常规配方即可满足需求。<br>';
+        html += `<span class="dim-title">💪 免疫（得分${C}）：</span>`;
+        if(C>=7) html += '得分较高，免疫力需要重点加强。建议选高乳铁蛋白或HMO配方，帮助宝宝建立更强的抵抗力。<br>';
+        else if(C>=4) html += '得分中等，免疫力有一定提升空间。选含乳铁蛋白或核苷酸的配方日常维护即可。<br>';
+        else html += '得分不高，免疫力正常。不需要额外强化免疫成分。<br>';
+        html += `<span class="dim-title">🧠 脑视力（得分${D}）：</span>`;
+        if(D>=5) html += '得分较高，大脑和视力发育需要重点关注。建议选高DHA、MFGM、叶黄素的配方，为脑眼发育提供充足营养。<br>';
+        else if(D>=3) html += '得分中等，有一定脑视力发育需求。选DHA含量较高的配方即可。<br>';
+        else html += '得分不高，脑视力发育需求正常。常规DHA含量就够用了。<br>';
+        html += `<span class="dim-title">📏 追长（得分${E}）：</span>`;
+        if(E>=7) html += '得分较高，生长发育需要重点追赶。建议在医生指导下使用高能量追长配方，帮助宝宝追回体重和身高。';
+        else if(E>=4) html += '得分中等，生长速度偏慢。选含CPP和高钙的配方，促进钙吸收，帮助骨骼发育。';
+        else html += '得分不高，生长曲线正常。常规配方即可。';
+        return html;
+    }
+
+    function drawRadar(scores){
+        const canvas = document.getElementById('radarCanvas');
+        if(!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = 240, H = 240;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.scale(dpr, dpr);
+        const cx = W/2, cy = H/2, r = 90;
+        const labels = ['防敏', '消化', '免疫', '脑视力', '追长'];
+        const data = [scores.A, scores.B, scores.C, scores.D, scores.E];
+        const maxVal = 10;
+        for(let i=1;i<=5;i++){
+            ctx.beginPath();
+            for(let j=0;j<5;j++){
+                const ang = (Math.PI*2/5)*j - Math.PI/2;
+                const rr = (r/5)*i;
+                const x = cx + rr*Math.cos(ang), y = cy + rr*Math.sin(ang);
+                if(j===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = '#e0d6cc'; ctx.lineWidth = 1; ctx.stroke();
+        }
+        for(let i=0;i<5;i++){
+            const ang = (Math.PI*2/5)*i - Math.PI/2;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + r*Math.cos(ang), cy + r*Math.sin(ang));
+            ctx.strokeStyle = '#ddd'; ctx.lineWidth = 1; ctx.stroke();
+            const lx = cx + (r+18)*Math.cos(ang), ly = cy + (r+18)*Math.sin(ang);
+            ctx.fillStyle = '#4a3f35'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+            ctx.fillText(labels[i], lx, ly);
+        }
+        ctx.beginPath();
+        for(let i=0;i<5;i++){
+            const ang = (Math.PI*2/5)*i - Math.PI/2;
+            const rr = (data[i]/maxVal)*r;
+            const x = cx + rr*Math.cos(ang), y = cy + rr*Math.sin(ang);
+            if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(196,154,108,0.35)'; ctx.fill();
+        ctx.strokeStyle = '#c49a6c'; ctx.lineWidth = 2; ctx.stroke();
+        for(let i=0;i<5;i++){
+            const ang = (Math.PI*2/5)*i - Math.PI/2;
+            const rr = (data[i]/maxVal)*r;
+            const x = cx + rr*Math.cos(ang), y = cy + rr*Math.sin(ang);
+            ctx.beginPath(); ctx.arc(x, y, 4, 0, 2*Math.PI);
+            ctx.fillStyle = '#c49a6c'; ctx.fill();
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+        }
+    }
+
+    function showResult(){
+        const scores = calcScores();
+        const isPregnant = state.mode === 'pregnant';
+        const key = getResultKey(scores, isPregnant);
+        const r = resultLib[key] || resultLib['normal'];
+        let html = `<div class="result"><h2>📋 适配结果</h2>`;
+        html += `<div class="radar-section"><div class="radar-container"><canvas id="radarCanvas"></canvas></div></div>`;
+        html += `<h3>📊 五维度得分解析</h3><div class="score-explain">${getScoreExplain(scores)}</div>`;
+        html += `<h3>📌 建议需求方向</h3><p><strong>${r.title}</strong></p>`;
+        html += `<h3>🔍 先看这几个成分</h3><p>${r.components}</p>`;
+        html += `<h3>📝 需要什么类型的奶粉</h3><p>${r.explanation}</p>`;
+        html += `<h3>🏆 推荐奶粉品牌</h3>`;
+        html += `<table class="brand-table"><tr><th>品牌</th><th>系列</th><th>推荐理由</th><th>产地</th></tr>`;
+        r.brands.forEach(b=>html += `<tr><td>${b[0]}</td><td>${b[1]}</td><td>${b[2]}</td><td>${b[3]}</td></tr>`);
+        html += `</table>`;
+        if(r.warning) html += `<div class="warning-box">${r.warning}</div>`;
+        if(r.tip) html += `<p style="margin-top:8px;font-size:0.85em;">💡 ${r.tip}</p>`;
+        html += `</div>`;
+        document.getElementById('questionnaire').innerHTML = html;
+        document.getElementById('stepIndicator').innerHTML = '';
+        document.getElementById('navButtons').innerHTML = '<button class="restart-btn" onclick="init()">重新测试</button>';
+        setTimeout(()=>drawRadar(scores), 100);
+    }
+
+    init();
+</script>
+</body>
+</html>
